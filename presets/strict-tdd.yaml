@@ -1,0 +1,38 @@
+schema: spec-driven
+
+rules:
+  tasks:
+    - Organize implementation tasks by independently verifiable behavior.
+    - Include test-first verification in each implementation task.
+    - Map relevant test cases to specification scenarios.
+    - Do not defer tests to a separate final testing phase.
+
+operations:
+  apply:
+    guidance:
+      - |
+        Follow Test-Driven Development (TDD) for behavior changes
+        and bug fixes.
+
+        For each behavior, repeat the following cycle:
+
+        RED:
+        - Write a failing test before writing production code.
+        - Run the test and confirm it fails for the expected reason.
+
+        GREEN:
+        - Write the minimum production code required to pass the test.
+        - Run the test and confirm it passes.
+        - Verify that existing relevant tests still pass.
+
+        REFACTOR:
+        - Improve the implementation when necessary.
+        - Keep all relevant tests passing.
+
+        Constraints:
+        - Never implement behavior before writing its failing test.
+        - Never weaken assertions or skip tests to achieve a pass.
+        - For bug fixes, reproduce the bug with a failing test first.
+        - Do not mark a task complete until its tests pass.
+        - Report blockers if tests cannot be executed.
+        - Run the full test suite before completing the change.
